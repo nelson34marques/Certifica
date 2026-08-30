@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certufica | Especialistas Verificados</title>
+    <meta
+      name="description"
+      content="Plataforma para conectar empresas e clientes a profissionais certificados e verificados."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="executive">
+    <header class="topbar">
+      <div class="container nav-wrap">
+        <div class="brand" aria-label="Certufica home">
+          <div class="brand-mark">C</div>
+          <span>Certufica</span>
+        </div>
+
+        <nav class="main-nav" aria-label="Menu principal">
+          <a href="#inicio">Início</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#especialistas">Especialistas</a>
+          <a href="#empresas">Empresas</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="concept-switcher" aria-label="Escolha o conceito visual">
+            <button class="theme-btn active" data-theme="executive" aria-label="Tema executivo">Premium</button>
+            <button class="theme-btn" data-theme="market" aria-label="Tema marketplace">Market</button>
+            <button class="theme-btn" data-theme="trust" aria-label="Tema de confiança">Trust</button>
+            <button class="theme-btn" data-theme="saas" aria-label="Tema SaaS">SaaS</button>
+          </div>
+          <button class="btn btn-ghost auth-trigger" data-auth-mode="login">Entrar</button>
+          <button class="btn btn-primary auth-trigger" data-auth-mode="signup">Criar perfil</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Conectamos talento com confiança</span>
+            <h1>Encontre profissionais certificados e verificados.</h1>
+            <p>
+              A plataforma que ajuda empresas e clientes a descobrir especialistas com
+              formação comprovada, competências validadas e reputação transparente.
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary">Procurar especialistas</button>
+              <button class="btn btn-secondary auth-trigger" data-auth-mode="signup">Quero oferecer serviços</button>
+            </div>
+
+            <div class="hero-stats">
+              <div>
+                <strong>12.4k</strong>
+                <span>perfis ativos</span>
+              </div>
+              <div>
+                <strong>96%</strong>
+                <span>clientes satisfeitos</span>
+              </div>
+              <div>
+                <strong>2.8k</strong>
+                <span>certificações validadas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-panel card">
+            <div class="panel-header">
+              <div>
+                <span class="mini-tag">Especialista do mês</span>
+                <h3>Marina Costa</h3>
+              </div>
+              <span class="verified-badge">✓ Verificada</span>
+            </div>
+
+            <div class="profile-bubble">
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80"
+                alt="Retrato de Marina Costa"
+              />
+            </div>
+
+            <div class="panel-metrics">
+              <div>
+                <strong>4.9</strong>
+                <span>avaliação</span>
+              </div>
+              <div>
+                <strong>180+</strong>
+                <span>projetos</span>
+              </div>
+              <div>
+                <strong>7 anos</strong>
+                <span>experiência</span>
+              </div>
+            </div>
+
+            <ul class="skill-list">
+              <li>Consultoria ESG</li>
+              <li>Sustentabilidade</li>
+              <li>Auditoria interna</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="searchbar-wrap">
+        <div class="container searchbar card">
+          <div class="field">
+            <label>O que procura?</label>
+            <input id="searchInput" type="text" placeholder="Ex: auditor, designer, segurança, advogado" />
+          </div>
+          <div class="field">
+            <label>Categoria</label>
+            <select id="categoryFilter">
+              <option value="all">Todas</option>
+              <option value="Consultoria">Consultoria</option>
+              <option value="Design">Design</option>
+              <option value="Tecnologia">Tecnologia</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Legal">Legal</option>
+              <option value="Financeiro">Financeiro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Localização</label>
+            <select id="locationFilter">
+              <option value="all">Qualquer</option>
+              <option value="Lisboa">Lisboa</option>
+              <option value="Porto">Porto</option>
+              <option value="Braga">Braga</option>
+              <option value="Remote">Remote</option>
+            </select>
+          </div>
+          <button id="searchButton" class="btn btn-primary">Pesquisar</button>
+        </div>
+      </section>
+
+      <section id="especialistas" class="results-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Especialistas em destaque</span>
+              <h2>Profissionais com certificações verificadas</h2>
+            </div>
+            <div class="result-meta">
+              <span id="resultsCount">0 resultados</span>
+            </div>
+          </div>
+
+          <div class="chip-row">
+            <button class="chip active" data-category="all">Todos</button>
+            <button class="chip" data-category="Consultoria">Consultoria</button>
+            <button class="chip" data-category="Design">Design</button>
+            <button class="chip" data-category="Tecnologia">Tecnologia</button>
+            <button class="chip" data-category="Marketing">Marketing</button>
+            <button class="chip" data-category="Legal">Legal</button>
+          </div>
+
+          <div id="expertsGrid" class="experts-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="value-section">
+        <div class="container">
+          <div class="section-head centered">
+            <span class="eyebrow">Porque confiar na Certufica</span>
+            <h2>Uma plataforma construída para reduzir riscos e aumentar confiança.</h2>
+          </div>
+
+          <div class="value-grid">
+            <article class="info-card card">
+              <div class="icon-box">✓</div>
+              <h3>Verificação real</h3>
+              <p>Certificações e qualificações são submetidas a revisão antes de serem marcadas como verificadas.</p>
+            </article>
+            <article class="info-card card">
+              <div class="icon-box">⚡</div>
+              <h3>Procura rápida</h3>
+              <p>Encontre especialistas por especialidade, experiência, localização e tipo de serviço de forma simples.</p>
+            </article>
+            <article class="info-card card">
+              <div class="icon-box">🔒</div>
+              <h3>Transparência</h3>
+              <p>Perfis com histórico, avaliação e dados de formação para uma decisão mais informada.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="como-funciona" class="timeline-section">
+        <div class="container">
+          <div class="section-head centered">
+            <span class="eyebrow">Como funciona</span>
+            <h2>Um processo simples para empresas, clientes e especialistas.</h2>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card card">
+              <span class="step-number">01</span>
+              <h3>Criar perfil</h3>
+              <p>Especialistas apresentam competências, experiência e certificados para validação.</p>
+            </div>
+            <div class="step-card card">
+              <span class="step-number">02</span>
+              <h3>Validar qualificações</h3>
+              <p>A equipa analisa documentação e confirma a autenticidade das credenciais.</p>
+            </div>
+            <div class="step-card card">
+              <span class="step-number">03</span>
+              <h3>Conectar oportunidades</h3>
+              <p>Empresas e clientes encontram profissionais alinhados com as necessidades do projeto.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="empresas" class="clients-section">
+        <div class="container client-grid">
+          <div class="client-copy">
+            <span class="eyebrow">Para empresas e clientes</span>
+            <h2>Contrate com base em dados fiáveis e especialistas aprovados.</h2>
+            <p>
+              A plataforma centraliza a procura por profissionais com formação e certificação validada,
+              ajudando a reduzir tempo de seleção e melhorar a qualidade das contratações.
+            </p>
+
+            <ul class="check-list">
+              <li>Filtros por especialidade, localização e nível de experiência</li>
+              <li>Perfis com histórico e certificações verificadas</li>
+              <li>Recomendações baseadas em requisitos do projeto</li>
+            </ul>
+          </div>
+
+          <div class="metric-panel card">
+            <div class="metric-item">
+              <strong>3.2x</strong>
+              <span>mais rapidez na seleção</span>
+            </div>
+            <div class="metric-item">
+              <strong>87%</strong>
+              <span>dos clientes confirmam melhor fit</span>
+            </div>
+            <div class="metric-item">
+              <strong>1.400</strong>
+              <span>contratações no último trimestre</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <div>
+          <div class="brand footer-brand">
+            <div class="brand-mark">C</div>
+            <span>Certufica</span>
+          </div>
+          <p>Conectando conhecimentos validados a oportunidades relevantes.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#inicio">Início</a>
+          <a href="#especialistas">Especialistas</a>
+          <a href="#como-funciona">Como funciona</a>
+        </div>
+        <div class="footer-links">
+          <a href="#">Privacidade</a>
+          <a href="#">Termos</a>
+          <a href="#">Contato</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="profileModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-card card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" aria-label="Fechar modal">×</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <div id="authModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close-auth="true"></div>
+      <div class="modal-card auth-modal card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="modal-close auth-close" aria-label="Fechar autenticação">×</button>
+        <div class="auth-header">
+          <span class="eyebrow">Conta</span>
+          <h3 id="authTitle">Criar conta</h3>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <div class="field auth-field">
+            <label for="authName">Nome completo</label>
+            <input id="authName" name="name" type="text" placeholder="Ex: Ana Silva" required />
+          </div>
+
+          <div class="field auth-field">
+            <label for="authEmail">Email</label>
+            <input id="authEmail" name="email" type="email" placeholder="nome@empresa.pt" required />
+          </div>
+
+          <div class="field auth-field">
+            <label for="authRole">Tipo de perfil</label>
+            <select id="authRole" name="role">
+              <option value="Cliente">Cliente</option>
+              <option value="Empresa">Empresa</option>
+              <option value="Especialista">Especialista</option>
+            </select>
+          </div>
+
+          <div class="field auth-field">
+            <label for="authPassword">Password</label>
+            <input id="authPassword" name="password" type="password" placeholder="••••••••" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary full-width">Criar conta</button>
+        </form>
+
+        <p id="authMessage" class="auth-message" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
